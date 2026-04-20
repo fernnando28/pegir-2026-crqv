@@ -1,0 +1,2118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PEGIR 2026 - Colegio Rafael Quintero Villarreal</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/index.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@5.0.12/index.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --accent: #f59e0b;
+            --danger: #ef4444;
+            --success: #10b981;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-600: #4b5563;
+            --gray-800: #1f2937;
+        }
+        * {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        h1, h2, h3, .brand-font {
+            font-family: 'Playfair Display', serif;
+        }
+        .hero-bg {
+            background: linear-gradient(135deg, var(--primary) 0%, #1e40af 50%, #0c4a6e 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .nav-link {
+            position: relative;
+            padding: 0.5rem 1rem;
+            color: rgba(255,255,255,0.8);
+            transition: all 0.3s ease;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: white;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 80%;
+        }
+        .section-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .section-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .protocol-card {
+            border-left: 4px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+        .protocol-card:hover {
+            border-left-color: var(--accent);
+        }
+        .brigade-card {
+            transition: all 0.3s ease;
+        }
+        .brigade-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        .emergency-card {
+            transition: all 0.3s ease;
+        }
+        .emergency-card:hover {
+            transform: scale(1.05);
+        }
+        .table-container {
+            overflow-x: auto;
+        }
+        table {
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+        th, td {
+            padding: 0.75rem 1rem;
+        }
+        th {
+            background: var(--primary);
+            color: white;
+            position: sticky;
+            top: 0;
+        }
+        tr:nth-child(even) {
+            background-color: var(--gray-50);
+        }
+        tr:hover {
+            background-color: #eff6ff;
+        }
+        .collapsible-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out;
+        }
+        .collapsible-content.expanded {
+            max-height: 2000px;
+        }
+        .collapsible-toggle {
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .collapsible-toggle.expanded {
+            transform: rotate(180deg);
+        }
+        .signature-line {
+            border-bottom: 2px solid var(--gray-400);
+            margin-bottom: 0.5rem;
+            min-width: 200px;
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .pulse-btn {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+        .map-placeholder {
+            background: linear-gradient(135deg, #e5e7eb 0%, #d1d5db 100%);
+            border: 2px dashed #9ca3af;
+        }
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white; }
+            .hero-bg { background: var(--primary) !important; }
+            section { page-break-inside: avoid; }
+        }
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--gray-800);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--primary-light);
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+        .editable-field {
+            border: 1px dashed transparent;
+            border-radius: 4px;
+            padding: 2px 6px;
+            transition: all 0.2s ease;
+            background: transparent;
+            cursor: text;
+            min-width: 120px;
+            display: inline-block;
+        }
+        .editable-field:hover {
+            border-color: #93c5fd;
+            background: #eff6ff;
+        }
+        .editable-field:focus {
+            outline: none;
+            border-color: #3b82f6;
+            background: #dbeafe;
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+        }
+        .editable-field:empty::before {
+            content: attr(data-placeholder);
+            color: #9ca3af;
+            font-style: italic;
+        }
+        .edit-mode-banner {
+            position: fixed;
+            top: 70px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #10b981;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 9999px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            z-index: 40;
+            font-weight: 600;
+            font-size: 0.875rem;
+            display: none;
+            animation: slideDown 0.3s ease;
+        }
+        .edit-mode-banner.visible {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        @keyframes slideDown {
+            from { transform: translateX(-50%) translateY(-100%); opacity: 0; }
+            to { transform: translateX(-50%) translateY(0); opacity: 1; }
+        }
+        .brigade-member-row {
+            transition: all 0.2s ease;
+        }
+        .brigade-member-row:hover {
+            background-color: #f0f9ff;
+        }
+        .member-input {
+            width: 100%;
+            padding: 6px 10px;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            transition: all 0.2s ease;
+            background: white;
+        }
+        .member-input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+        }
+        .member-input::placeholder {
+            color: #d1d5db;
+            font-style: italic;
+        }
+        .add-member-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            width: 100%;
+            padding: 8px;
+            border: 2px dashed #d1d5db;
+            border-radius: 8px;
+            background: transparent;
+            color: #6b7280;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 8px;
+        }
+        .add-member-btn:hover {
+            border-color: #3b82f6;
+            color: #3b82f6;
+            background: #eff6ff;
+        }
+        .remove-member-btn {
+            padding: 4px 8px;
+            border: none;
+            background: #fee2e2;
+            color: #ef4444;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            transition: all 0.2s ease;
+        }
+        .remove-member-btn:hover {
+            background: #fecaca;
+        }
+        .shift-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .shift-morning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        .shift-afternoon {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        .save-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.25rem;
+            background: #10b981;
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .save-btn:hover {
+            background: #059669;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .toggle-edit-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.25rem;
+            background: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .toggle-edit-btn:hover {
+            background: #2563eb;
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Edit Mode Banner -->
+    <div id="editBanner" class="edit-mode-banner">
+        <i class="fas fa-edit"></i>
+        <span>Modo edición activo - Haz clic en los campos para editar</span>
+        <button onclick="toggleEditMode()" class="ml-2 bg-white bg-opacity-20 px-3 py-1 rounded-full text-sm">
+            <i class="fas fa-times mr-1"></i> Salir
+        </button>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-blue-900 shadow-lg transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-blue-900 font-bold text-lg">PEGIR</div>
+                    <div class="text-white">
+                        <div class="font-bold text-sm">Colegio Rafael Quintero Villarreal</div>
+                        <div class="text-xs text-blue-200">Ocú, Herrera - 2026</div>
+                    </div>
+                </div>
+                <div class="hidden md:flex space-x-1">
+                    <a href="#inicio" class="nav-link text-sm">Inicio</a>
+                    <a href="#datos" class="nav-link text-sm">Datos</a>
+                    <a href="#comite" class="nav-link text-sm">Comité</a>
+                    <a href="#brigadas" class="nav-link text-sm">Brigadas</a>
+                    <a href="#protocolos" class="nav-link text-sm">Protocolos</a>
+                    <a href="#recursos" class="nav-link text-sm">Recursos</a>
+                    <a href="#simulacros" class="nav-link text-sm">Simulacros</a>
+                    <a href="#emergencias" class="nav-link text-sm">Emergencias</a>
+                </div>
+                <button class="md:hidden text-white text-2xl" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden bg-blue-900 border-t border-blue-800" id="mobileMenu">
+            <div class="px-4 py-2 space-y-1">
+                <a href="#inicio" class="block py-2 text-white text-sm">Inicio</a>
+                <a href="#datos" class="block py-2 text-white text-sm">Datos</a>
+                <a href="#comite" class="block py-2 text-white text-sm">Comité</a>
+                <a href="#brigadas" class="block py-2 text-white text-sm">Brigadas</a>
+                <a href="#protocolos" class="block py-2 text-white text-sm">Protocolos</a>
+                <a href="#recursos" class="block py-2 text-white text-sm">Recursos</a>
+                <a href="#simulacros" class="block py-2 text-white text-sm">Simulacros</a>
+                <a href="#emergencias" class="block py-2 text-white text-sm">Emergencias</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero-bg min-h-screen flex items-center justify-center relative pt-16">
+        <div class="max-w-5xl mx-auto px-4 text-center relative z-10">
+            <div class="inline-block bg-yellow-500 text-blue-900 px-4 py-1 rounded-full text-sm font-semibold mb-6 animate-bounce">
+                Año Lectivo 2026
+            </div>
+            <h1 class="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
+                Plan Escolar de Gestión<br>Integral de Riesgos
+            </h1>
+            <p class="text-xl md:text-2xl text-blue-100 mb-8 font-light">
+                Colegio Rafael Quintero Villarreal
+            </p>
+            <p class="text-blue-200 mb-10 max-w-2xl mx-auto">
+                Documento rector para la planificación, implementación y mejora continua de todas las actividades destinadas a salvaguardar la integridad física, psicológica y emocional de nuestra comunidad educativa.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#protocolos" class="bg-yellow-500 hover:bg-yellow-600 text-blue-900 font-bold py-3 px-8 rounded-lg transition-all duration-300 transform hover:scale-105 shadow-lg">
+                    <i class="fas fa-book-open mr-2"></i> Ver Protocolos
+                </a>
+                <a href="#brigadas" class="bg-white hover:bg-gray-100 text-blue-900 font-bold py-3 px-8 rounded-lg transition-all duration-300 transform hover:scale-105 shadow-lg">
+                    <i class="fas fa-users mr-2"></i> Ver Brigadas
+                </a>
+                <a href="#emergencias" class="bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-8 rounded-lg transition-all duration-300 transform hover:scale-105 shadow-lg pulse-btn">
+                    <i class="fas fa-phone-alt mr-2"></i> Números de Emergencia
+                </a>
+                <button onclick="window.print()" class="bg-white bg-opacity-20 hover:bg-opacity-30 text-white font-bold py-3 px-8 rounded-lg transition-all duration-300 backdrop-blur-sm">
+                    <i class="fas fa-print mr-2"></i> Imprimir Manual
+                </button>
+            </div>
+            <div class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto text-white">
+                <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-lg p-4">
+                    <div class="text-3xl font-bold text-yellow-400">6</div>
+                    <div class="text-sm text-blue-100">Brigadas Activas</div>
+                </div>
+                <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-lg p-4">
+                    <div class="text-3xl font-bold text-yellow-400">2</div>
+                    <div class="text-sm text-blue-100">Jornadas</div>
+                </div>
+                <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-lg p-4">
+                    <div class="text-3xl font-bold text-yellow-400">4</div>
+                    <div class="text-sm text-blue-100">Protocolos</div>
+                </div>
+                <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-lg p-4">
+                    <div class="text-3xl font-bold text-yellow-400">2026</div>
+                    <div class="text-sm text-blue-100">Año Actualizado</div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#datos" class="text-white text-3xl opacity-70 hover:opacity-100">
+                <i class="fas fa-chevron-down"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Introduction -->
+    <section class="py-16 bg-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-12 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-900 mb-4">Introducción</h2>
+                <div class="w-24 h-1 bg-yellow-500 mx-auto rounded"></div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-blue-50 rounded-xl p-8 fade-in">
+                    <h3 class="text-xl font-bold text-blue-900 mb-4">
+                        <i class="fas fa-bullseye text-yellow-500 mr-2"></i>Propósito
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">
+                        El presente manual establece los lineamientos para la prevención, preparación y respuesta ante emergencias. Su propósito es garantizar la seguridad de toda la comunidad educativa mediante una gestión integral del riesgo basada en la prevención, organización y acción oportuna.
+                    </p>
+                </div>
+                <div class="bg-yellow-50 rounded-xl p-8 fade-in">
+                    <h3 class="text-xl font-bold text-blue-900 mb-4">
+                        <i class="fas fa-shield-alt text-yellow-500 mr-2"></i>Compromiso
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">
+                        Transitar de un enfoque reactivo hacia un paradigma proactivo y sistemático de gestión integral del riesgo, erigido como pilar indispensable para la consecución de los objetivos pedagógicos y el desarrollo humano integral de nuestros estudiantes.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Datos Generales -->
+    <section id="datos" class="py-16 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-12 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-900 mb-4">Datos Generales</h2>
+                <div class="w-24 h-1 bg-yellow-500 mx-auto rounded"></div>
+            </div>
+            <div class="glass-card rounded-xl shadow-lg p-8 fade-in">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-3">
+                            <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-school text-blue-900"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm text-gray-500">Nombre del Centro</div>
+                                <div class="font-semibold text-gray-800">Colegio Rafael Quintero Villarreal</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-map-marker-alt text-blue-900"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm text-gray-500">Ubicación</div>
+                                <div class="font-semibold text-gray-800">Avenida Central, frente al Parque Simón Bolívar, Ocú</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-envelope text-blue-900"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm text-gray-500">Correo Electrónico</div>
+                                <div class="font-semibold text-gray-800">crqvocu@gmail.com</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-phone text-blue-900"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm text-gray-500">Teléfonos</div>
+                                <div class="font-semibold text-gray-800">(+507) 6855-0159 / 974-1380</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-3">
+                            <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-user-tie text-blue-900"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm text-gray-500">Director(a)</div>
+                                <div class="font-semibold text-gray-800">Deisy V. Barría De León</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-users text-blue-900"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm text-gray-500">Subdirectoras</div>
+                                <div class="font-semibold text-gray-800">Florinda Ajona (Téc. Docente), Yadira Guevara</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-sun text-green-900"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm text-gray-500">Jornada Matutina</div>
+                                <div class="font-semibold text-gray-800">7:00 a.m. -- 2:30 p.m.</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-moon text-blue-900"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm text-gray-500">Jornada Vespertina</div>
+                                <div class="font-semibold text-gray-800">2:30 p.m. -- 6:05 p.m.</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-map text-blue-900"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm text-gray-500">Zona Educativa</div>
+                                <div class="font-semibold text-gray-800">Zona 6</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Organización del COSE -->
+    <section id="comite" class="py-16 bg-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-12 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-900 mb-4">Organización del Comité (COSE)</h2>
+                <div class="w-24 h-1 bg-yellow-500 mx-auto rounded"></div>
+                <p class="text-gray-600 mt-4">Estructura jerárquica para la gestión integral de riesgos</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-gradient-to-br from-blue-900 to-blue-800 rounded-xl p-6 text-white text-center shadow-lg fade-in">
+                    <div class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-crown text-2xl text-yellow-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Dirección</h3>
+                    <p class="text-blue-100 mb-4">Máxima autoridad del COSE</p>
+                    <div class="bg-white bg-opacity-10 rounded-lg p-3">
+                        <div class="font-semibold">Deisy V. Barría De León</div>
+                        <div class="text-sm text-blue-200">Directora del Plantel</div>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-blue-700 to-blue-600 rounded-xl p-6 text-white text-center shadow-lg fade-in">
+                    <div class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-users-cog text-2xl text-yellow-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Subdirección</h3>
+                    <p class="text-blue-100 mb-4">Apoyo técnico y docente</p>
+                    <div class="space-y-2">
+                        <div class="bg-white bg-opacity-10 rounded-lg p-3">
+                            <div class="font-semibold">Florinda Ajona</div>
+                            <div class="text-sm text-blue-200">Técnica Docente</div>
+                        </div>
+                        <div class="bg-white bg-opacity-10 rounded-lg p-3">
+                            <div class="font-semibold">Yadira Guevara</div>
+                            <div class="text-sm text-blue-200">Subdirectora</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-blue-600 to-blue-500 rounded-xl p-6 text-white text-center shadow-lg fade-in">
+                    <div class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-tasks text-2xl text-yellow-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Coordinadores PEGIR</h3>
+                    <p class="text-blue-100 mb-4">Ejes operativos del plan por jornada</p>
+                    <div class="space-y-2">
+                        <div class="bg-white bg-opacity-10 rounded-lg p-3">
+                            <div class="flex items-center justify-between">
+                                <span class="font-semibold">Malvin de León</span>
+                                <span class="shift-badge shift-morning"><i class="fas fa-sun"></i> Mañana</span>
+                            </div>
+                            <div class="text-sm text-blue-200">Coord. Jornada Matutina</div>
+                        </div>
+                        <div class="bg-white bg-opacity-10 rounded-lg p-3">
+                            <div class="flex items-center justify-between">
+                                <span class="font-semibold">Prof. Fernando Mendoza</span>
+                                <span class="shift-badge shift-afternoon"><i class="fas fa-moon"></i> Tarde</span>
+                            </div>
+                            <div class="text-sm text-blue-200">Coord. Jornada Vespertina</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brigadas de Respuesta -->
+    <section id="brigadas" class="py-16 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-12 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-900 mb-4">Brigadas de Respuesta</h2>
+                <div class="w-24 h-1 bg-yellow-500 mx-auto rounded"></div>
+                <p class="text-gray-600 mt-4">Equipos especializados para la gestión de emergencias en ambas jornadas</p>
+            </div>
+
+            <!-- Control Buttons -->
+            <div class="flex justify-end mb-6 space-x-3 no-print fade-in">
+                <button onclick="toggleEditMode()" id="editToggleBtn" class="toggle-edit-btn">
+                    <i class="fas fa-edit"></i> Activar Edición
+                </button>
+                <button onclick="saveBrigadeData()" id="saveBtn" class="save-btn hidden">
+                    <i class="fas fa-save"></i> Guardar Cambios
+                </button>
+                <button onclick="resetBrigadeData()" class="inline-flex items-center gap-0.5rem px-4 py-2 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-lg font-semibold text-sm transition-all duration-200">
+                    <i class="fas fa-undo"></i> Restablecer
+                </button>
+            </div>
+
+            <!-- JORNADA MATUTINA -->
+            <div class="mb-10 fade-in">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-sun text-yellow-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800">Jornada Matutina</h3>
+                        <p class="text-gray-500 text-sm">7:00 a.m. -- 2:30 p.m.</p>
+                    </div>
+                    <div class="ml-auto">
+                        <span class="bg-yellow-100 text-yellow-800 px-4 py-2 rounded-full text-sm font-semibold">
+                            <i class="fas fa-user-tie mr-1"></i> Coordinadora: Malvin de León
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="morning-brigades">
+                    <!-- Brigada Ambiental - Mañana -->
+                    <div class="brigade-card bg-white rounded-xl shadow-md border-t-4 border-green-500 overflow-hidden" data-brigade="ambiental-morning">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-leaf text-green-600 text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-lg font-bold text-gray-800">Ambiental</h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="space-y-3">
+                                <div>
+                                    <label class="text-xs font-semibold text-gray-500 uppercase tracking-wide">Responsable</label>
+                                    <input type="text" class="member-input bg-gray-50" placeholder="Nombre del responsable" value="Por asignar" data-field="leader">
+                                </div>
+                                <div>
+                                    <label class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2 block">Integrantes</label>
+                                    <div class="space-y-2 brigade-members" data-brigade="ambiental-morning">
+                                        <div class="brigade-member-row flex items-center space-x-2">
+                                            <input type="text" class="member-input flex-1" placeholder="Nombre del estudiante" data-field="member">
+                                            <button class="remove-member-btn no-print hidden" onclick="removeMember(this)"><i class="fas fa-times"></i></button>
+                                        </div>
+                                        <div class="brigade-member-row flex items-center space-x-2">
+                                            <input type="text" class="member-input flex-1" placeholder="Nombre del estudiante" data-field="member">
+                                            <button class="remove-member-btn no-print hidden" onclick="removeMember(this)"><i class="fas fa-times"></i></button>
+                                        </div>
+                                    </div>
+                                    <button class="add-member-btn no-print hidden" onclick="addMember(this)">
+                                        <i class="fas fa-plus"></i> Agregar integrante
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Brigada Seguridad - Mañana -->
+                    <div class="brigade-card bg-white rounded-xl shadow-md border-t-4 border-blue-500 overflow-hidden" data-brigade="seguridad-morning">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-shield-alt text-blue-600 text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-lg font-bold text-gray-800">Seguridad</h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="space-y-3">
+                                <div>
+                                    <label class="text-xs font-semibold text-gray-500 uppercase tracking-wide">Responsable</label>
+                                    <input type="text" class="member-input bg-gray-50" placeholder="Nombre del responsable" value="Por asignar" data-field="leader">
+                                </div>
+                                <div>
+                                    <label class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2 block">Integrantes</label>
+                                    <div class="space-y-2 brigade-members" data-brigade="seguridad-morning">
+                                        <div class="brigade-member-row flex items-center space-x-2">
+                                            <input type="text" class="member-input flex-1" placeholder="Nombre del estudiante" data-field="member">
+                                            <button class="remove-member-btn no-print hidden" onclick="removeMember(this)"><i class="fas fa-times"></i></button>
+                                        </div>
+                                        <div class="brigade-member-row flex items-center space-x-2">
+                                            <input type="text" class="member-input flex-1" placeholder="Nombre del estudiante" data-field="member">
+                                            <button class="remove-member-btn no-print hidden" onclick="removeMember(this)"><i class="fas fa-times"></i></button>
+                                        </div>
+                                    </div>
+                                    <button class="add-member-btn no-print hidden" onclick="addMember(this)">
+                                        <i class="fas fa-plus"></i> Agregar integrante
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Brigada Primeros Auxilios - Mañana -->
+                    <div class="brigade-card bg-white rounded-xl shadow-md border-t-4 border-red-500 overflow-hidden" data-brigade="primeros-auxilios-morning">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-first-aid text-red-600 text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-lg font-bold text-gray-800">Primeros Auxilios</h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="space-y-3">
+                                <div>
+                                    <label class="text-xs font-semibold text-gray-500 uppercase tracking-wide">Responsable</label>
+                                    <input type="text" class="member-input bg-gray-50" placeholder="Nombre del responsable" value="Por asignar" data-field="leader">
+                                </div>
+                                <div>
+                                    <label class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2 block">Integrantes</label>
+                                    <div class="space-y-2 brigade-members" data-brigade="primeros-auxilios-morning">
+                                        <div class="brigade-member-row flex items-center space-x-2">
+                                            <input type="text" class="member-input flex-1" placeholder="Nombre del estudiante" data-field="member">
+                                            <button class="remove-member-btn no-print hidden" onclick="removeMember(this)"><i class="fas fa-times"></i></button>
+                                        </div>
+                                        <div class="brigade-member-row flex items-center space-x-2">
+                                            <input type="text" class="member-input flex-1" placeholder="Nombre del estudiante" data-field="member">
+                                            <button class="remove-member-btn no-print hidden" onclick="removeMember(this)"><i class="fas fa-times"></i></button>
+                                        </div>
+                                    </div>
+                                    <button class="add-member-btn no-print hidden" onclick="addMember(this)">
+                                        <i class="fas fa-plus"></i> Agregar integrante
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Brigada Evacuación - Mañana -->
+                    <div class="brigade-card bg-white rounded-xl shadow-md border-t-4 border-yellow-500 overflow-hidden" data-brigade="evacuacion-morning">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-running text-yellow-600 text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-lg font-bold text-gray-800">Evacuación</h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="space-y-3">
+                                <div>
+                                    <label class="text-xs font-semibold text-gray-500 uppercase tracking-wide">Responsable</label>
+                                    <input type="text" class="member-input bg-gray-50" placeholder="Nombre del responsable" value="Por asignar" data-field="leader">
+                                </div>
+                                <div>
+                                    <label class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2 block">Integrantes</label>
+                                    <div class="space-y-2 brigade-members" data-brigade="evacuacion-morning">
+                                        <div class="brigade-member-row flex items-center space-x-2">
+                                            <input type="text" class="member-input flex-1" placeholder="Nombre del estudiante" data-field="member">
+                                            <button class="remove-member-btn no-print hidden" onclick="removeMember(this)"><i class="fas fa-times"></i></button>
+                                        </div>
+                                        <div class="brigade-member-row flex items-center space-x-2">
+                                            <input type="text" class="member-input flex-1" placeholder="Nombre del estudiante" data-field="member">
+                                            <button class="remove-member-btn no-print hidden" onclick="removeMember(this)"><i class="fas fa-times"></i></button>
+                                        </div>
+                                    </div>
+                                    <button class="add-member-btn no-print hidden" onclick="addMember(this)">
+                                        <i class="fas fa-plus"></i> Agregar integrante
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Brigada Incendios - Mañana -->
+                    <div class="brigade-card bg-white rounded-xl shadow-md border-t-4 border-orange-500 overflow-hidden" data-brigade="incendios-morning">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-fire text-orange-600 text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-lg font-bold text-gray-800">Incendios</h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="space-y-3">
+                                <div>
+                                    <label class="text-xs font-semibold text-gray-500 uppercase tracking-wide">Responsable</label>
+                                    <input type="text" class="member-input bg-gray-50" placeholder="Nombre del responsable" value="Por asignar" data-field="leader">
+                                </div>
+                                <div>
+                                    <label class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2 block">Integrantes</label>
+                                    <div class="space-y-2 brigade-members" data-brigade="incendios-morning">
+                                        <div class="brigade-member-row flex items-center space-x-2">
+                                            <input type="text" class="member-input flex-1" placeholder="Nombre del estudiante" data-field="member">
+                                            <button class="remove-member-btn no-print hidden" onclick="removeMember(this)"><i class="fas fa-times"></i></button>
+                                        </div>
+                                        <div class="brigade-member-row flex items-center space-x-2">
+                                            <input type="text" class="member-input flex-1" placeholder="Nombre del estudiante" data-field="member">
+                                            <button class="remove-member-btn no-print hidden" onclick="removeMember(this)"><i class="fas fa-times"></i></button>
+                                        </div>
+                                    </div>
+                                    <button class="add-member-btn no-print hidden" onclick="addMember(this)">
+                                        <i class="fas fa-plus"></i> Agregar integrante
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Brigada Apoyo Emocional - Mañana -->
+                    <div class="brigade-card bg-white rounded-xl shadow-md border-t-4 border-purple-500 overflow-hidden" data-brigade="apoyo-emocional-morning">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-heart text-purple-600 text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-lg font-bold text-gray-800">Apoyo Emocional</h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="space-y-3">
+                                <div>
+                                    <label class="text-xs font-semibold text-gray-500 uppercase tracking-wide">Responsable</label>
+                                    <input type="text" class="member-input bg-gray-50" placeholder="Nombre del responsable" value="Por asignar" data-field="leader">
+                                </div>
+                                <div>
+                                    <label class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2 block">Integrantes</label>
+                                    <div class="space-y-2 brigade-members" data-brigade="apoyo-emocional-morning">
+                                        <div class="brigade-member-row flex items-center space-x-2">
+                                            <input type="text" class="member-input flex-1" placeholder="Nombre del estudiante" data-field="member">
+                                            <button class="remove-member-btn no-print hidden" onclick="removeMember(this)"><i class="fas fa-times"></i></button>
+                                        </div>
+                                        <div class="brigade-member-row flex items-center space-x-2">
+                                            <input type="text" class="member-input flex-1" placeholder="Nombre del estudiante" data-field="member">
+                                            <button class="remove-member-btn no-print hidden" onclick="removeMember(this)"><i class="fas fa-times"></i></button>
+                                        </div>
+                                    </div>
+                                    <button class="add-member-btn no-print hidden" onclick="addMember(this)">
+                                        <i class="fas fa-plus"></i> Agregar integrante
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- JORNADA VESPERTINA -->
+            <div class="fade-in">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-moon text-blue-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800">Jornada Vespertina</h3>
+                        <p class="text-gray-500 text-sm">2:30 p.m. -- 6:05 p.m.</p>
+                    </div>
+                    <div class="ml-auto">
+                        <span class="bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-semibold">
+                            <i class="fas fa-user-tie mr-1"></i> Coordinador: Prof. Fernando Mendoza
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="afternoon-brigades">
+                    <!-- Brigada Ambiental - Tarde -->
+                    <div class="brigade-card bg-white rounded-xl shadow-md border-t-4 border-green-500 overflow-hidden" data-brigade="ambiental-afternoon">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-leaf text-green-600 text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-lg font-bold text-gray-800">Ambiental</h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="space-y-3">
+                                <div>
+                                    <label class="text-xs font-semibold text-gray-500 uppercase tracking-wide">Responsable</label>
+                                    <input type="text" class="member-input bg-gray-50" placeholder="Nombre del responsable" value="Clara Pérez" data-field="leader">
+                                </div>
+                                <div>
+                                    <label class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2 block">Integrantes</label>
+                                    <div class="space-y-2 brigade-members" data-brigade="ambiental-afternoon">
+                                        <div class="brigade-member-row flex items-center space-x-2">
+                                            <input type="text" class="member-input flex-1" placeholder="Nombre del estudiante" value="Daniel Betancourt" data-field="member">
+                                            <button class="remove-member-btn no-print hidden" onclick="removeMember(this)"><i class="fas fa-times"></i></button>
+                                        </div>
+                                        <div class="brigade-member-row flex items-center space-x-2">
+                                            <input type="text" class="member-input flex-1" placeholder="Nombre del estudiante" value="Adriana Barrera" data-field="member">
+                                            <button class="remove-member-btn no-print hidden" onclick="removeMember(this)"><i class="fas fa-times"></i></button>
+                                        </div>
+                                    </div>
+                                    <button class="add-member-btn no-print hidden" onclick="addMember(this)">
+                                        <i class="fas fa-plus"></i> Agregar integrante
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Brigada Seguridad - Tarde -->
+                    <div class="brigade-card bg-white rounded-xl shadow-md border-t-4 border-blue-500 overflow-hidden" data-brigade="seguridad-afternoon">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-shield-alt text-blue-600 text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-lg font-bold text-gray-800">Seguridad</h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="space-y-3">
+                                <div>
+                                    <label class="text-xs font-semibold text-gray-500 uppercase tracking-wide">Responsable</label>
+                                    <input type="text" class="member-input bg-gray-50" placeholder="Nombre del responsable" value="Rubén Ábrego" data-field="leader">
+                                </div>
+                                <div>
+                                    <label class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2 block">Integrantes</label>
+                                    <div class="space-y-2 brigade-members" data-brigade="seguridad-afternoon">
+                                        <div class="brigade-member-row flex items-center space-x-2">
+                                            <input type="text" class="member-input flex-1" placeholder="Nombre del estudiante" value="Miguel Ruiz" data-field="member">
+                                            <button class="remove-member-btn no-print hidden" onclick="removeMember(this)"><i class="fas fa-times"></i></button>
+                                        </div>
+                                        <div class="brigade-member-row flex items-center space-x-2">
+                                            <input type="text" class="member-input flex-1" placeholder="Nombre del estudiante" value="Deydi Canto" data-field="member">
+                                            <button class="remove-member-btn no-print hidden" onclick="removeMember(this)"><i class="fas fa-times"></i></button>
+                                        </div>
+                                    </div>
+                                    <button class="add-member-btn no-print hidden" onclick="addMember(this)">
+                                        <i class="fas fa-plus"></i> Agregar integrante
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Brigada Primeros Auxilios - Tarde -->
+                    <div class="brigade-card bg-white rounded-xl shadow-md border-t-4 border-red-500 overflow-hidden" data-brigade="primeros-auxilios-afternoon">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-first-aid text-red-600 text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-lg font-bold text-gray-800">Primeros Auxilios</h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="space-y-3">
+                                <div>
+                                    <label class="text-xs font-semibold text-gray-500 uppercase tracking-wide">Responsable</label>
+                                    <input type="text" class="member-input bg-gray-50" placeholder="Nombre del responsable" value="Cinthian Lam" data-field="leader">
+                                </div>
+                                <div>
+                                    <label class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2 block">Integrantes</label>
+                                    <div class="space-y-2 brigade-members" data-brigade="primeros-auxilios-afternoon">
+                                        <div class="brigade-member-row flex items-center space-x-2">
+                                            <input type="text" class="member-input flex-1" placeholder="Nombre del estudiante" value="Valery Franco" data-field="member">
+                                            <button class="remove-member-btn no-print hidden" onclick="removeMember(this)"><i class="fas fa-times"></i></button>
+                                        </div>
+                                        <div class="brigade-member-row flex items-center space-x-2">
+                                            <input type="text" class="member-input flex-1" placeholder="Nombre del estudiante" value="José Mela" data-field="member">
+                                            <button class="remove-member-btn no-print hidden" onclick="removeMember(this)"><i class="fas fa-times"></i></button>
+                                        </div>
+                                    </div>
+                                    <button class="add-member-btn no-print hidden" onclick="addMember(this)">
+                                        <i class="fas fa-plus"></i> Agregar integrante
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Brigada Evacuación - Tarde -->
+                    <div class="brigade-card bg-white rounded-xl shadow-md border-t-4 border-yellow-500 overflow-hidden" data-brigade="evacuacion-afternoon">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-running text-yellow-600 text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-lg font-bold text-gray-800">Evacuación</h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="space-y-3">
+                                <div>
+                                    <label class="text-xs font-semibold text-gray-500 uppercase tracking-wide">Responsable</label>
+                                    <input type="text" class="member-input bg-gray-50" placeholder="Nombre del responsable" value="Fernando Mendoza" data-field="leader">
+                                </div>
+                                <div>
+                                    <label class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2 block">Integrantes</label>
+                                    <div class="space-y-2 brigade-members" data-brigade="evacuacion-afternoon">
+                                        <div class="brigade-member-row flex items-center space-x-2">
+                                            <input type="text" class="member-input flex-1" placeholder="Nombre del estudiante" value="Alexander Higuera" data-field="member">
+                                            <button class="remove-member-btn no-print hidden" onclick="removeMember(this)"><i class="fas fa-times"></i></button>
+                                        </div>
+                                        <div class="brigade-member-row flex items-center space-x-2">
+                                            <input type="text" class="member-input flex-1" placeholder="Nombre del estudiante" value="Angie De León" data-field="member">
+                                            <button class="remove-member-btn no-print hidden" onclick="removeMember(this)"><i class="fas fa-times"></i></button>
+                                        </div>
+                                    </div>
+                                    <button class="add-member-btn no-print hidden" onclick="addMember(this)">
+                                        <i class="fas fa-plus"></i> Agregar integrante
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Brigada Incendios - Tarde -->
+                    <div class="brigade-card bg-white rounded-xl shadow-md border-t-4 border-orange-500 overflow-hidden" data-brigade="incendios-afternoon">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-fire text-orange-600 text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-lg font-bold text-gray-800">Incendios</h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="space-y-3">
+                                <div>
+                                    <label class="text-xs font-semibold text-gray-500 uppercase tracking-wide">Responsable</label>
+                                    <input type="text" class="member-input bg-gray-50" placeholder="Nombre del responsable" value="José Zachrisson" data-field="leader">
+                                </div>
+                                <div>
+                                    <label class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2 block">Integrantes</label>
+                                    <div class="space-y-2 brigade-members" data-brigade="incendios-afternoon">
+                                        <div class="brigade-member-row flex items-center space-x-2">
+                                            <input type="text" class="member-input flex-1" placeholder="Pendiente por asignar" value="" data-field="member">
+                                            <button class="remove-member-btn no-print hidden" onclick="removeMember(this)"><i class="fas fa-times"></i></button>
+                                        </div>
+                                    </div>
+                                    <button class="add-member-btn no-print hidden" onclick="addMember(this)">
+                                        <i class="fas fa-plus"></i> Agregar integrante
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Brigada Apoyo Emocional - Tarde -->
+                    <div class="brigade-card bg-white rounded-xl shadow-md border-t-4 border-purple-500 overflow-hidden" data-brigade="apoyo-emocional-afternoon">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-heart text-purple-600 text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-lg font-bold text-gray-800">Apoyo Emocional</h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="space-y-3">
+                                <div>
+                                    <label class="text-xs font-semibold text-gray-500 uppercase tracking-wide">Responsable</label>
+                                    <input type="text" class="member-input bg-gray-50" placeholder="Nombre del responsable" value="Massiel Agudo" data-field="leader">
+                                </div>
+                                <div>
+                                    <label class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2 block">Integrantes</label>
+                                    <div class="space-y-2 brigade-members" data-brigade="apoyo-emocional-afternoon">
+                                        <div class="brigade-member-row flex items-center space-x-2">
+                                            <input type="text" class="member-input flex-1" placeholder="Nombre del estudiante" value="Marielys Pinzón" data-field="member">
+                                            <button class="remove-member-btn no-print hidden" onclick="removeMember(this)"><i class="fas fa-times"></i></button>
+                                        </div>
+                                        <div class="brigade-member-row flex items-center space-x-2">
+                                            <input type="text" class="member-input flex-1" placeholder="Nombre del estudiante" value="Britany Torres" data-field="member">
+                                            <button class="remove-member-btn no-print hidden" onclick="removeMember(this)"><i class="fas fa-times"></i></button>
+                                        </div>
+                                    </div>
+                                    <button class="add-member-btn no-print hidden" onclick="addMember(this)">
+                                        <i class="fas fa-plus"></i> Agregar integrante
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Protocolos de Emergencia -->
+    <section id="protocolos" class="py-16 bg-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-12 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-900 mb-4">Protocolos de Emergencia</h2>
+                <div class="w-24 h-1 bg-yellow-500 mx-auto rounded"></div>
+                <p class="text-gray-600 mt-4">Procedimientos estandarizados para cada tipo de emergencia</p>
+            </div>
+            
+            <div class="space-y-4">
+                <!-- Evacuación -->
+                <div class="protocol-card bg-white rounded-lg shadow-md p-6 fade-in">
+                    <div class="flex items-center justify-between cursor-pointer" onclick="toggleProtocol(this)">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-14 h-14 bg-blue-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-door-open text-blue-600 text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800">Protocolo de Evacuación</h3>
+                                <p class="text-gray-500 text-sm">Procedimiento general de evacuación ante emergencias</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down collapsible-toggle text-gray-400 text-xl"></i>
+                    </div>
+                    <div class="collapsible-content mt-4">
+                        <div class="border-t pt-4 grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="font-bold text-blue-900 mb-3">Señales y Procedimientos</h4>
+                                <ul class="space-y-2 text-gray-700">
+                                    <li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-2"></i><span><strong>Señal de alarma:</strong> Silbato continuo o megáfono</span></li>
+                                    <li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-2"></i><span><strong>Mantener la calma:</strong> Evitar el pánico, seguir instrucciones</span></li>
+                                    <li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-2"></i><span><strong>Orden de salida:</strong> Fila india, sin correr, sin recoger pertenencias</span></li>
+                                    <li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-2"></i><span><strong>Punto de encuentro:</strong> Cancha de fútbol</span></li>
+                                    <li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-2"></i><span><strong>Conteo:</strong> Docente pasa lista inmediatamente</span></li>
+                                </ul>
+                            </div>
+                            <div class="bg-blue-50 rounded-lg p-4">
+                                <h4 class="font-bold text-blue-900 mb-3">Activación</h4>
+                                <p class="text-gray-700 text-sm mb-3">Se activa ante: sismos perceptibles, incendios no controlables, amenazas inminentes (bomba, fuga de gas, eventos climáticos severos).</p>
+                                <div class="bg-yellow-100 rounded p-3 text-sm">
+                                    <i class="fas fa-exclamation-triangle text-yellow-600 mr-2"></i>
+                                    <strong>Importante:</strong> La decisión de evacuación la toma la Dirección o Coordinador de turno.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Incendio -->
+                <div class="protocol-card bg-white rounded-lg shadow-md p-6 fade-in">
+                    <div class="flex items-center justify-between cursor-pointer" onclick="toggleProtocol(this)">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-14 h-14 bg-red-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-fire text-red-600 text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800">Protocolo de Incendio</h3>
+                                <p class="text-gray-500 text-sm">Respuesta ante incendios estructurales o conatos de fuego</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down collapsible-toggle text-gray-400 text-xl"></i>
+                    </div>
+                    <div class="collapsible-content mt-4">
+                        <div class="border-t pt-4 grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="font-bold text-red-900 mb-3">Pasos de Actuación</h4>
+                                <div class="space-y-3">
+                                    <div class="flex items-start space-x-3">
+                                        <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0 text-red-600 font-bold">1</div>
+                                        <div>
+                                            <p class="font-semibold">Activar alarma</p>
+                                            <p class="text-sm text-gray-600">Operar estación manual más cercana y gritar "¡FUEGO!"</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start space-x-3">
+                                        <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0 text-red-600 font-bold">2</div>
+                                        <div>
+                                            <p class="font-semibold">Evacuación inmediata</p>
+                                            <p class="text-sm text-gray-600">Salir en fila india, cerrar ventanas y puertas (sin llave)</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start space-x-3">
+                                        <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0 text-red-600 font-bold">3</div>
+                                        <div>
+                                            <p class="font-semibold">Uso de extintor</p>
+                                            <p class="text-sm text-gray-600">Solo personal capacitado, fuego incipiente, técnica P.A.S.</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start space-x-3">
+                                        <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0 text-red-600 font-bold">4</div>
+                                        <div>
+                                            <p class="font-semibold">Llamar al 103</p>
+                                            <p class="text-sm text-gray-600">Contactar Bomberos con ubicación exacta y detalles</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-red-50 rounded-lg p-4">
+                                <h4 class="font-bold text-red-900 mb-3">Técnica P.A.S. para Extintores</h4>
+                                <div class="grid grid-cols-2 gap-2 mb-3">
+                                    <div class="bg-white rounded p-2 text-center">
+                                        <div class="font-bold text-red-600">P</div>
+                                        <div class="text-xs">Pull (Jalar pasador)</div>
+                                    </div>
+                                    <div class="bg-white rounded p-2 text-center">
+                                        <div class="font-bold text-red-600">A</div>
+                                        <div class="text-xs">Aim (Apuntar base)</div>
+                                    </div>
+                                    <div class="bg-white rounded p-2 text-center">
+                                        <div class="font-bold text-red-600">S</div>
+                                        <div class="text-xs">Squeeze (Apretar)</div>
+                                    </div>
+                                    <div class="bg-white rounded p-2 text-center">
+                                        <div class="font-bold text-red-600">S</div>
+                                        <div class="text-xs">Sweep (Barrer)</div>
+                                    </div>
+                                </div>
+                                <div class="bg-yellow-100 rounded p-3 text-sm">
+                                    <i class="fas fa-exclamation-triangle text-yellow-600 mr-2"></i>
+                                    <strong>Nota:</strong> Extintores ABC para sólidos, líquidos y gases. Revisión anual obligatoria.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sismo -->
+                <div class="protocol-card bg-white rounded-lg shadow-md p-6 fade-in">
+                    <div class="flex items-center justify-between cursor-pointer" onclick="toggleProtocol(this)">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-14 h-14 bg-yellow-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-house-damage text-yellow-600 text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800">Protocolo de Sismo</h3>
+                                <p class="text-gray-500 text-sm">Respuesta ante movimientos sísmicos de cualquier intensidad</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down collapsible-toggle text-gray-400 text-xl"></i>
+                    </div>
+                    <div class="collapsible-content mt-4">
+                        <div class="border-t pt-4">
+                            <div class="grid md:grid-cols-3 gap-4 mb-6">
+                                <div class="bg-yellow-50 rounded-lg p-4 text-center">
+                                    <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                        <i class="fas fa-compress-arrows-alt text-yellow-600 text-2xl"></i>
+                                    </div>
+                                    <h4 class="font-bold text-yellow-900 mb-2">1. Agacharse</h4>
+                                    <p class="text-sm text-gray-700">Descender al suelo, posición de rodillas para reducir centro de gravedad</p>
+                                </div>
+                                <div class="bg-yellow-50 rounded-lg p-4 text-center">
+                                    <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                        <i class="fas fa-shield-alt text-yellow-600 text-2xl"></i>
+                                    </div>
+                                    <h4 class="font-bold text-yellow-900 mb-2">2. Cubrirse</h4>
+                                    <p class="text-sm text-gray-700">Bajo escritorio/mesa sólida. Si no hay, muro interior, proteger cabeza y cuello</p>
+                                </div>
+                                <div class="bg-yellow-50 rounded-lg p-4 text-center">
+                                    <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                        <i class="fas fa-hand-rock text-yellow-600 text-2xl"></i>
+                                    </div>
+                                    <h4 class="font-bold text-yellow-900 mb-2">3. Sujetarse</h4>
+                                    <p class="text-sm text-gray-700">Agarrarse firmemente de las patas del mueble hasta que cese el movimiento</p>
+                                </div>
+                            </div>
+                            <div class="bg-yellow-50 rounded-lg p-4">
+                                <h4 class="font-bold text-yellow-900 mb-2">Después del sismo:</h4>
+                                <ul class="space-y-2 text-gray-700 text-sm">
+                                    <li class="flex items-start"><i class="fas fa-arrow-right text-yellow-500 mt-1 mr-2"></i><span>Evacuar ordenadamente cuando cese el movimiento</span></li>
+                                    <li class="flex items-start"><i class="fas fa-arrow-right text-yellow-500 mt-1 mr-2"></i><span>Seguir rutas señalizadas, no usar ascensores</span></li>
+                                    <li class="flex items-start"><i class="fas fa-arrow-right text-yellow-500 mt-1 mr-2"></i><span>Reunirse en punto de encuentro (cancha)</span></li>
+                                    <li class="flex items-start"><i class="fas fa-arrow-right text-yellow-500 mt-1 mr-2"></i><span>Docente pasa lista y reporta ausencias</span></li>
+                                    <li class="flex items-start"><i class="fas fa-arrow-right text-yellow-500 mt-1 mr-2"></i><span>No regresar al edificio hasta autorización oficial</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Inundación -->
+                <div class="protocol-card bg-white rounded-lg shadow-md p-6 fade-in">
+                    <div class="flex items-center justify-between cursor-pointer" onclick="toggleProtocol(this)">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-14 h-14 bg-cyan-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-water text-cyan-600 text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800">Protocolo de Inundación</h3>
+                                <p class="text-gray-500 text-sm">Respuesta ante lluvias intensas y desbordamientos</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down collapsible-toggle text-gray-400 text-xl"></i>
+                    </div>
+                    <div class="collapsible-content mt-4">
+                        <div class="border-t pt-4 grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="font-bold text-cyan-900 mb-3">Criterios de Activación</h4>
+                                <div class="space-y-3">
+                                    <div class="bg-cyan-50 rounded p-3">
+                                        <div class="font-semibold text-cyan-900">Fuertes Lluvias</div>
+                                        <p class="text-sm text-gray-700">≥50mm en 3 horas (según IMHPA)</p>
+                                    </div>
+                                    <div class="bg-cyan-50 rounded p-3">
+                                        <div class="font-semibold text-cyan-900">Desbordamiento de Ríos</div>
+                                        <p class="text-sm text-gray-700">Río Ocú o afluentes cercanos, monitoreo con SINAPROC</p>
+                                    </div>
+                                </div>
+                                <h4 class="font-bold text-cyan-900 mt-4 mb-3">Acciones Inmediatas</h4>
+                                <ul class="space-y-2 text-gray-700 text-sm">
+                                    <li class="flex items-start"><i class="fas fa-arrow-up text-cyan-500 mt-1 mr-2"></i><span>Trasladarse a zonas altas (2do piso, gradas de cancha)</span></li>
+                                    <li class="flex items-start"><i class="fas fa-ban text-red-500 mt-1 mr-2"></i><span>Prohibido cruzar corrientes de agua</span></li>
+                                    <li class="flex items-start"><i class="fas fa-bullhorn text-cyan-500 mt-1 mr-2"></i><span>Seguir instrucciones por megáfono</span></li>
+                                </ul>
+                            </div>
+                            <div class="bg-cyan-50 rounded-lg p-4">
+                                <h4 class="font-bold text-cyan-900 mb-3">Zonas Seguras Designadas</h4>
+                                <div class="space-y-2">
+                                    <div class="flex items-center space-x-2">
+                                        <i class="fas fa-building text-cyan-600"></i>
+                                        <span class="text-sm"><strong>Segundo piso</strong> del edificio principal</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <i class="fas fa-running text-cyan-600"></i>
+                                        <span class="text-sm"><strong>Gradas de cemento</strong> de la cancha</span>
+                                    </div>
+                                </div>
+                                <div class="mt-4 bg-white rounded p-3">
+                                    <h5 class="font-bold text-sm mb-2">Recursos para Inundación:</h5>
+                                    <ul class="text-sm space-y-1 text-gray-700">
+                                        <li>• Botiquín táctico estanco</li>
+                                        <li>• Cuerdas de nylon (líneas de vida)</li>
+                                        <li>• Megáfono con baterías de repuesto</li>
+                                        <li>• Chalecos reflectivos</li>
+                                    </ul>
+                                </div>
+                                <div class="mt-3 bg-yellow-100 rounded p-3 text-sm">
+                                    <i class="fas fa-exclamation-triangle text-yellow-600 mr-2"></i>
+                                    15cm de corriente puede derribar a un adulto, 30cm arrastra vehículos.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recursos de Seguridad -->
+    <section id="recursos" class="py-16 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-12 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-900 mb-4">Recursos de Seguridad</h2>
+                <div class="w-24 h-1 bg-yellow-500 mx-auto rounded"></div>
+                <p class="text-gray-600 mt-4">Equipamiento y recursos disponibles para la respuesta a emergencias</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-all duration-300 fade-in">
+                    <div class="w-14 h-14 bg-red-100 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-fire-extinguisher text-red-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">Extintores</h3>
+                    <p class="text-gray-600 text-sm mb-3">Tipo ABC para fuegos de sólidos, líquidos y gases</p>
+                    <div class="bg-gray-100 rounded p-3 text-sm">
+                        <i class="fas fa-map-marker-alt text-red-500 mr-2"></i>
+                        Ubicados en cada pabellón
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-all duration-300 fade-in">
+                    <div class="w-14 h-14 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-medkit text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">Botiquines</h3>
+                    <p class="text-gray-600 text-sm mb-3">Equipos de primeros auxilios básicos y avanzados</p>
+                    <div class="bg-gray-100 rounded p-3 text-sm">
+                        <i class="fas fa-map-marker-alt text-green-500 mr-2"></i>
+                        Oficinas, laboratorios, cancha
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-all duration-300 fade-in">
+                    <div class="w-14 h-14 bg-yellow-100 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-bell text-yellow-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">Alarmas</h3>
+                    <p class="text-gray-600 text-sm mb-3">Sistema de alerta institucional para emergencias</p>
+                    <div class="bg-gray-100 rounded p-3 text-sm">
+                        <i class="fas fa-volume-up text-yellow-500 mr-2"></i>
+                        Silbato, megáfono, estaciones manuales
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-all duration-300 fade-in">
+                    <div class="w-14 h-14 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-sign text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">Señalización</h3>
+                    <p class="text-gray-600 text-sm mb-3">Rutas de evacuación fotoluminiscentes</p>
+                    <div class="bg-gray-100 rounded p-3 text-sm">
+                        <i class="fas fa-route text-blue-500 mr-2"></i>
+                        Todas las áreas del plantel
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-all duration-300 fade-in">
+                    <div class="w-14 h-14 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-bullhorn text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">Megáfono</h3>
+                    <p class="text-gray-600 text-sm mb-3">Sistema de comunicación para emergencias</p>
+                    <div class="bg-gray-100 rounded p-3 text-sm">
+                        <i class="fas fa-comment-dots text-purple-500 mr-2"></i>
+                        Coordinadores de brigadas
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-all duration-300 fade-in">
+                    <div class="w-14 h-14 bg-orange-100 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-clipboard-list text-orange-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">Listas de Estudiantes</h3>
+                    <p class="text-gray-600 text-sm mb-3">Actualizadas diariamente para conteo post-evacuación</p>
+                    <div class="bg-gray-100 rounded p-3 text-sm">
+                        <i class="fas fa-folder text-orange-500 mr-2"></i>
+                        Carpeta roja "Plan de Emergencia"
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Plan de Evacuación -->
+    <section class="py-16 bg-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-12 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-900 mb-4">Plan de Evacuación</h2>
+                <div class="w-24 h-1 bg-yellow-500 mx-auto rounded"></div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="space-y-4 fade-in">
+                    <div class="bg-green-50 rounded-xl p-6 border-l-4 border-green-500">
+                        <div class="flex items-center space-x-3 mb-3">
+                            <i class="fas fa-map-marker-alt text-green-600 text-2xl"></i>
+                            <h3 class="text-lg font-bold text-green-900">Punto de Encuentro Principal</h3>
+                        </div>
+                        <p class="text-green-800 font-semibold">Cancha de Fútbol</p>
+                        <p class="text-sm text-green-700 mt-1">Zona amplia, despejada y alejada de estructuras</p>
+                    </div>
+                    <div class="bg-yellow-50 rounded-xl p-6 border-l-4 border-yellow-500">
+                        <div class="flex items-center space-x-3 mb-3">
+                            <i class="fas fa-exchange-alt text-yellow-600 text-2xl"></i>
+                            <h3 class="text-lg font-bold text-yellow-900">Punto Alternativo</h3>
+                        </div>
+                        <p class="text-yellow-800 font-semibold">Por definir</p>
+                        <p class="text-sm text-yellow-700 mt-1">Se establecerá según disponibilidad y condiciones</p>
+                    </div>
+                </div>
+                <div class="fade-in">
+                    <div class="map-placeholder rounded-xl h-64 flex items-center justify-center relative overflow-hidden">
+                        <div class="text-center">
+                            <i class="fas fa-map-marked-alt text-6xl text-gray-400 mb-4"></i>
+                            <p class="text-gray-500 font-semibold">Mapa de Riesgos y Rutas de Evacuación</p>
+                            <p class="text-sm text-gray-400 mt-2">Espacio para plano arquitectónico</p>
+                            <button class="mt-4 bg-blue-900 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-800 transition-colors">
+                                <i class="fas fa-expand mr-2"></i>Ver Plano Completo
+                            </button>
+                        </div>
+                        <!-- Decorative elements -->
+                        <div class="absolute top-4 right-4 bg-red-500 text-white text-xs px-2 py-1 rounded">EXTINTOR</div>
+                        <div class="absolute bottom-4 left-4 bg-green-500 text-white text-xs px-2 py-1 rounded">RUTA EVACUACIÓN</div>
+                        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+                            <div class="w-4 h-4 bg-blue-500 rounded-full animate-ping"></div>
+                            <div class="w-4 h-4 bg-blue-500 rounded-full absolute top-0 left-0"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comunicación -->
+    <section class="py-16 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-12 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-900 mb-4">Plan de Comunicación</h2>
+                <div class="w-24 h-1 bg-yellow-500 mx-auto rounded"></div>
+            </div>
+            <div class="overflow-x-auto rounded-xl shadow-lg fade-in">
+                <table class="w-full bg-white">
+                    <thead>
+                        <tr>
+                            <th class="text-left">Destinatario</th>
+                            <th class="text-left">Medio de Comunicación</th>
+                            <th class="text-left">Responsable</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="flex items-center space-x-3">
+                                <i class="fas fa-users text-blue-600"></i>
+                                <span class="font-semibold">Interno</span>
+                            </td>
+                            <td>Megáfono / WhatsApp</td>
+                            <td>Coordinador PEGIR</td>
+                        </tr>
+                        <tr>
+                            <td class="flex items-center space-x-3">
+                                <i class="fas fa-home text-green-600"></i>
+                                <span class="font-semibold">Familias</span>
+                            </td>
+                            <td>Teléfono / SMS</td>
+                            <td>Secretaría</td>
+                        </tr>
+                        <tr>
+                            <td class="flex items-center space-x-3">
+                                <i class="fas fa-university text-red-600"></i>
+                                <span class="font-semibold">Autoridades</span>
+                            </td>
+                            <td>911 / 103 / 104</td>
+                            <td>Dirección</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Simulacros -->
+    <section id="simulacros" class="py-16 bg-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-12 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-900 mb-4">Registro de Simulacros</h2>
+                <div class="w-24 h-1 bg-yellow-500 mx-auto rounded"></div>
+                <p class="text-gray-600 mt-4">Ejercicios prácticos realizados para evaluar la respuesta ante emergencias</p>
+            </div>
+            <div class="overflow-x-auto rounded-xl shadow-lg fade-in">
+                <table class="w-full bg-white">
+                    <thead>
+                        <tr>
+                            <th class="text-left">Fecha</th>
+                            <th class="text-left">Jornada</th>
+                            <th class="text-left">Tiempo</th>
+                            <th class="text-left">Incidencias</th>
+                            <th class="text-left">Observaciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="font-semibold">9 abril 2026</td>
+                            <td>
+                                <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-semibold">
+                                    <i class="fas fa-sun mr-1"></i>Matutina
+                                </span>
+                            </td>
+                            <td class="font-mono text-lg">3:26</td>
+                            <td><span class="text-green-600"><i class="fas fa-check-circle"></i> Sin incidencias</span></td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td class="font-semibold">9 abril 2026</td>
+                            <td>
+                                <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold">
+                                    <i class="fas fa-moon mr-1"></i>Vespertina
+                                </span>
+                            </td>
+                            <td class="font-mono text-lg">4:17</td>
+                            <td><span class="text-green-600"><i class="fas fa-check-circle"></i> Sin incidencias</span></td>
+                            <td>-</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mejoras -->
+    <section class="py-16 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-12 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-900 mb-4">Áreas de Mejora</h2>
+                <div class="w-24 h-1 bg-yellow-500 mx-auto rounded"></div>
+                <p class="text-gray-600 mt-4">Observaciones identificadas para fortalecer el plan</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-orange-50 rounded-xl p-6 border-l-4 border-orange-500 fade-in">
+                    <div class="flex items-start space-x-3">
+                        <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-route text-orange-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-orange-900 mb-2">Confusión en Rutas de Evacuación</h3>
+                            <p class="text-gray-700 text-sm">Se identificó confusión durante los simulacros respecto a las rutas de evacuación asignadas. Se requiere reforzar la señalización y socialización de los planos de evacuación en cada aula.</p>
+                            <div class="mt-3 bg-white rounded p-3 text-sm">
+                                <strong>Acción correctiva:</strong> Actualizar señalización fotoluminiscente, realizar capacitación específica por aula antes del próximo simulacro.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-red-50 rounded-xl p-6 border-l-4 border-red-500 fade-in">
+                    <div class="flex items-start space-x-3">
+                        <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-users-slash text-red-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-red-900 mb-2">Falta de Cooperación en Simulacros</h3>
+                            <p class="text-gray-700 text-sm">Se observó falta de cooperación por parte de algunos estudiantes durante los ejercicios de simulacro, afectando los tiempos de evacuación.</p>
+                            <div class="mt-3 bg-white rounded p-3 text-sm">
+                                <strong>Acción correctiva:</strong> Implementar programa de sensibilización, involucrar a brigadas estudiantiles como multiplicadores, reforzar cultura de prevención.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Números de Emergencia -->
+    <section id="emergencias" class="py-16 bg-gradient-to-b from-blue-900 to-blue-800 text-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-12 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Números de Emergencia</h2>
+                <div class="w-24 h-1 bg-yellow-500 mx-auto rounded"></div>
+                <p class="text-blue-200 mt-4">Contactos vitales para la respuesta ante emergencias</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="emergency-card bg-white bg-opacity-10 backdrop-blur-sm rounded-xl p-6 border border-white border-opacity-20">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-14 h-14 bg-red-600 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-phone-alt text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold">Emergencias Generales</h3>
+                            <p class="text-blue-200 text-sm">SINAPROC / SUME</p>
+                        </div>
+                    </div>
+                    <div class="text-3xl font-mono font-bold text-yellow-400">911</div>
+                </div>
+                <div class="emergency-card bg-white bg-opacity-10 backdrop-blur-sm rounded-xl p-6 border border-white border-opacity-20">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-14 h-14 bg-orange-600 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-fire text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold">Cuerpo de Bomberos</h3>
+                            <p class="text-blue-200 text-sm">Prevención y extinción de incendios</p>
+                        </div>
+                    </div>
+                    <div class="text-3xl font-mono font-bold text-yellow-400">103</div>
+                </div>
+                <div class="emergency-card bg-white bg-opacity-10 backdrop-blur-sm rounded-xl p-6 border border-white border-opacity-20">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-14 h-14 bg-blue-600 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-shield-alt text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold">Policía Nacional</h3>
+                            <p class="text-blue-200 text-sm">Seguridad y orden público</p>
+                        </div>
+                    </div>
+                    <div class="text-3xl font-mono font-bold text-yellow-400">104</div>
+                </div>
+                <div class="emergency-card bg-white bg-opacity-10 backdrop-blur-sm rounded-xl p-6 border border-white border-opacity-20">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-14 h-14 bg-red-500 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-plus-circle text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold">Cruz Roja Panameña</h3>
+                            <p class="text-blue-200 text-sm">Atención prehospitalaria de apoyo</p>
+                        </div>
+                    </div>
+                    <div class="text-3xl font-mono font-bold text-yellow-400">*455</div>
+                </div>
+                <div class="emergency-card bg-white bg-opacity-10 backdrop-blur-sm rounded-xl p-6 border border-white border-opacity-20">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-14 h-14 bg-green-600 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-hospital text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold">Centro de Salud Ocú</h3>
+                            <p class="text-blue-200 text-sm">Atención médica local</p>
+                        </div>
+                    </div>
+                    <div class="text-xl font-mono font-bold text-yellow-400">Consultar</div>
+                </div>
+                <div class="emergency-card bg-white bg-opacity-10 backdrop-blur-sm rounded-xl p-6 border border-white border-opacity-20">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-14 h-14 bg-purple-600 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-hospital-alt text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold">Hospital Regional</h3>
+                            <p class="text-blue-200 text-sm">Atención médica especializada</p>
+                        </div>
+                    </div>
+                    <div class="text-xl font-mono font-bold text-yellow-400">Consultar</div>
+                </div>
+            </div>
+            <div class="mt-8 bg-yellow-500 bg-opacity-20 rounded-xl p-6 text-center fade-in">
+                <p class="text-yellow-200 font-semibold">
+                    <i class="fas fa-info-circle mr-2"></i>
+                    En caso de emergencia, mantenga la calma y llame al número correspondiente. Proporcione ubicación exacta: 
+                    <strong>Colegio Rafael Quintero Villarreal, Avenida Central, frente al Parque Simón Bolívar, Ocú, Herrera</strong>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Firmas -->
+    <section class="py-16 bg-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-12 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-900 mb-4">Firmas de Aprobación</h2>
+                <div class="w-24 h-1 bg-yellow-500 mx-auto rounded"></div>
+            </div>
+            <div class="max-w-2xl mx-auto bg-gray-50 rounded-xl p-8 shadow-md fade-in">
+                <div class="overflow-x-auto">
+                    <table class="w-full bg-white rounded-lg overflow-hidden">
+                        <thead>
+                            <tr>
+                                <th class="text-left">Cargo</th>
+                                <th class="text-left">Nombre</th>
+                                <th class="text-left">Firma</th>
+                                <th class="text-left">Fecha</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="font-semibold">Director(a)</td>
+                                <td>Deisy V. Barría De León</td>
+                                <td><div class="signature-line"></div></td>
+                                <td>__/__/2026</td>
+                            </tr>
+                            <tr>
+                                <td class="font-semibold">Coordinador PEGIR (Mañana)</td>
+                                <td>Malvin de León</td>
+                                <td><div class="signature-line"></div></td>
+                                <td>__/__/2026</td>
+                            </tr>
+                            <tr>
+                                <td class="font-semibold">Coordinador PEGIR (Tarde)</td>
+                                <td>Fernando Mendoza</td>
+                                <td><div class="signature-line"></div></td>
+                                <td>__/__/2026</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="grid md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4 brand-font">Colegio Rafael Quintero Villarreal</h3>
+                    <p class="text-gray-400 text-sm">
+                        Plan Escolar de Gestión Integral de Riesgos (PEGIR) 2026<br>
+                        Ocú, Herrera - Panamá
+                    </p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Contacto</h3>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><i class="fas fa-map-marker-alt mr-2 text-yellow-500"></i>Av. Central, frente al Parque Simón Bolívar</li>
+                        <li><i class="fas fa-envelope mr-2 text-yellow-500"></i>crqvocu@gmail.com</li>
+                        <li><i class="fas fa-phone mr-2 text-yellow-500"></i>(+507) 6855-0159 / 974-1380</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Marco Legal</h3>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li>Ley 40 de 2015 (SINAPROC)</li>
+                        <li>Decreto Ejecutivo No. 252 de 2018</li>
+                        <li>Resolución No. 3456 (Dir. Regional Herrera)</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-500 text-sm">
+                <p>&copy; 2026 Colegio Rafael Quintero Villarreal. Todos los derechos reservados.</p>
+                <p class="mt-2">Elaborado por el Comité de Seguridad Escolar (COSE) | Año Lectivo 2026</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <i class="fas fa-info-circle mr-2"></i>
+        <span id="toastMessage">Mensaje</span>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="fixed bottom-6 right-6 bg-blue-900 text-white w-12 h-12 rounded-full shadow-lg hidden hover:bg-blue-800 transition-all duration-300 z-50 no-print">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on link click
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Protocol collapsible
+        function toggleProtocol(element) {
+            const content = element.nextElementSibling;
+            const icon = element.querySelector('.collapsible-toggle');
+            content.classList.toggle('expanded');
+            icon.classList.toggle('expanded');
+        }
+
+        // Fade in on scroll
+        const fadeElements = document.querySelectorAll('.fade-in');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        fadeElements.forEach(el => observer.observe(el));
+
+        // Back to top button
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTop.classList.remove('hidden');
+            } else {
+                backToTop.classList.add('hidden');
+            }
+        });
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Active nav link on scroll
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').substring(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Toast function
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            toastMessage.textContent = message;
+            if (type === 'success') {
+                toast.style.background = '#10b981';
+            } else if (type === 'error') {
+                toast.style.background = '#ef4444';
+            } else {
+                toast.style.background = '#1f2937';
+            }
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Navbar background on scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 50) {
+                navbar.classList.add('shadow-xl');
+            } else {
+                navbar.classList.remove('shadow-xl');
+            }
+        });
+
+        // ====== EDIT MODE FOR BRIGADES ======
+        let editMode = false;
+
+        function toggleEditMode() {
+            editMode = !editMode;
+            const banner = document.getElementById('editBanner');
+            const saveBtn = document.getElementById('saveBtn');
+            const editToggleBtn = document.getElementById('editToggleBtn');
+            
+            if (editMode) {
+                banner.classList.add('visible');
+                saveBtn.classList.remove('hidden');
+                editToggleBtn.innerHTML = '<i class="fas fa-times"></i> Desactivar Edición';
+                editToggleBtn.style.background = '#ef4444';
+                
+                // Show editable elements
+                document.querySelectorAll('.add-member-btn').forEach(btn => btn.classList.remove('hidden'));
+                document.querySelectorAll('.remove-member-btn').forEach(btn => btn.classList.remove('hidden'));
+                document.querySelectorAll('.member-input').forEach(input => {
+                    input.classList.remove('bg-gray-50');
+                    input.classList.add('bg-white');
+                });
+                
+                showToast('Modo edición activado. Haz clic en los campos para editar.', 'info');
+            } else {
+                banner.classList.remove('visible');
+                saveBtn.classList.add('hidden');
+                editToggleBtn.innerHTML = '<i class="fas fa-edit"></i> Activar Edición';
+                editToggleBtn.style.background = '#3b82f6';
+                
+                // Hide editable elements
+                document.querySelectorAll('.add-member-btn').forEach(btn => btn.classList.add('hidden'));
+                document.querySelectorAll('.remove-member-btn').forEach(btn => btn.classList.add('hidden'));
+                document.querySelectorAll('.member-input').forEach(input => {
+                    input.classList.add('bg-gray-50');
+                    input.classList.remove('bg-white');
+                });
+            }
+        }
+
+        function addMember(button) {
+            const container = button.previousElementSibling;
+            const brigadeName = container.getAttribute('data-brigade');
+            const newRow = document.createElement('div');
+            newRow.className = 'brigade-member-row flex items-center space-x-2';
+            newRow.innerHTML = `
+                <input type="text" class="member-input flex-1 bg-white" placeholder="Nombre del estudiante" data-field="member">
+                <button class="remove-member-btn" onclick="removeMember(this)"><i class="fas fa-times"></i></button>
+            `;
+            container.appendChild(newRow);
+            newRow.querySelector('input').focus();
+        }
+
+        function removeMember(button) {
+            const row = button.parentElement;
+            const container = row.parentElement;
+            if (container.children.length > 1) {
+                row.remove();
+            } else {
+                row.querySelector('input').value = '';
+                showToast('Debe haber al menos un integrante en la brigada.', 'error');
+            }
+        }
+
+        function saveBrigadeData() {
+            const data = {};
+            
+            // Collect data from all brigades
+            document.querySelectorAll('[data-brigade]').forEach(card => {
+                const brigadeName = card.getAttribute('data-brigade');
+                data[brigadeName] = {
+                    leader: card.querySelector('[data-field="leader"]').value,
+                    members: []
+                };
+                card.querySelectorAll('[data-field="member"]').forEach(input => {
+                    if (input.value.trim()) {
+                        data[brigadeName].members.push(input.value.trim());
+                    }
+                });
+            });
+            
+            // Save to localStorage
+            localStorage.setItem('pegir-brigade-data', JSON.stringify(data));
+            
+            showToast('Datos de brigadas guardados correctamente!', 'success');
+        }
+
+        function resetBrigadeData() {
+            if (confirm('¿Está seguro de restablecer los datos originales de las brigadas?')) {
+                localStorage.removeItem('pegir-brigade-data');
+                location.reload();
+            }
+        }
+
+        // Load saved data on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedData = localStorage.getItem('pegir-brigade-data');
+            if (savedData) {
+                try {
+                    const data = JSON.parse(savedData);
+                    
+                    for (const [brigadeName, brigadeInfo] of Object.entries(data)) {
+                        const card = document.querySelector(`[data-brigade="${brigadeName}"]`);
+                        if (card) {
+                            // Update leader
+                            const leaderInput = card.querySelector('[data-field="leader"]');
+                            if (leaderInput) {
+                                leaderInput.value = brigadeInfo.leader || '';
+                            }
+                            
+                            // Update members
+                            const membersContainer = card.querySelector('.brigade-members');
+                            if (membersContainer && brigadeInfo.members) {
+                                membersContainer.innerHTML = '';
+                                brigadeInfo.members.forEach(member => {
+                                    const row = document.createElement('div');
+                                    row.className = 'brigade-member-row flex items-center space-x-2';
+                                    row.innerHTML = `
+                                        <input type="text" class="member-input flex-1 bg-gray-50" placeholder="Nombre del estudiante" value="${member}" data-field="member">
+                                        <button class="remove-member-btn no-print hidden" onclick="removeMember(this)"><i class="fas fa-times"></i></button>
+                                    `;
+                                    membersContainer.appendChild(row);
+                                });
+                            }
+                        }
+                    }
+                    
+                    // Add default empty rows if needed
+                    document.querySelectorAll('.brigade-members').forEach(container => {
+                        if (container.children.length < 2) {
+                            const brigadeName = container.getAttribute('data-brigade');
+                            const card = document.querySelector(`[data-brigade="${brigadeName}"]`);
+                            const leaderInput = card.querySelector('[data-field="leader"]');
+                            if (!leaderInput.value || leaderInput.value === 'Por asignar') {
+                                // Add empty rows for morning brigades that haven't been filled
+                                for (let i = container.children.length; i < 2; i++) {
+                                    const row = document.createElement('div');
+                                    row.className = 'brigade-member-row flex items-center space-x-2';
+                                    row.innerHTML = `
+                                        <input type="text" class="member-input flex-1 bg-gray-50" placeholder="Nombre del estudiante" data-field="member">
+                                        <button class="remove-member-btn no-print hidden" onclick="removeMember(this)"><i class="fas fa-times"></i></button>
+                                    `;
+                                    container.appendChild(row);
+                                }
+                            }
+                        }
+                    });
+                    
+                    showToast('Datos guardados cargados correctamente.', 'info');
+                } catch (e) {
+                    console.error('Error loading saved data:', e);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
+
